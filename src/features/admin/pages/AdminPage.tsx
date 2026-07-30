@@ -1934,7 +1934,7 @@ export function AdminPage() {
             <ModalSelect
               label="Status"
               value={oswForm.status}
-              onChange={(value) => setOswForm({ ...oswForm, status: value })}
+              onChange={(value) => setOswForm({ ...oswForm, status: value as OswStatus })}
               options={[
                 { value: 'upcoming', label: 'Upcoming' },
                 { value: 'running', label: 'Running' },
