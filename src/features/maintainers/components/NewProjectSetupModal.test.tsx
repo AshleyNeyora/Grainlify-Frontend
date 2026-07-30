@@ -95,6 +95,20 @@ describe('NewProjectSetupModal', () => {
       expect(getTags()).toHaveValue('Payments, DeFi')
       expect(getCategory()).toHaveValue('Backend')
     })
+
+    it('has an accessible name on the close button', async () => {
+      renderWithTheme(
+        <NewProjectSetupModal
+          isOpen
+          project={makeProject()}
+          onClose={vi.fn()}
+          onSuccess={vi.fn()}
+        />
+      )
+
+      await waitFor(() => expect(getDescription()).toHaveValue('Original description'))
+      expect(screen.getByRole('button', { name: 'Close' })).toBeInTheDocument()
+    })
   })
 
   describe('form reset on close', () => {
